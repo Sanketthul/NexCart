@@ -15,6 +15,7 @@ import AdminProductForm from "./pages/AdminProductForm";
 import NotFound from "./pages/NotFound";
 import PrivateRoute from "./components/PrivateRoute";
 import AdminRoute from "./components/AdminRoute";
+import OurStoryPage from "./pages/OurStoryPage";
 
 function App() {
   return (
@@ -27,6 +28,7 @@ function App() {
           <Route path="/register" element={<Register />} />
           <Route path="/product/:id" element={<ProductDetail />} />
           <Route path="/cart" element={<Cart />} />
+          <Route path="/our-story" element={<OurStoryPage />} />
 
           <Route
             path="/checkout"

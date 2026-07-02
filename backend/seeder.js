@@ -5,7 +5,6 @@ import Product from "./models/Product.js";
 import Order from "./models/Order.js";
 
 dotenv.config();
-connectDB();
 
 const sampleProducts = [
   {
@@ -142,8 +141,14 @@ const destroyData = async () => {
   }
 };
 
-if (process.argv[2] === "-d") {
-  destroyData();
-} else {
-  importData();
-}
+const runSeeder = async () => {
+  await connectDB(); // Wait until MongoDB is connected
+
+  if (process.argv[2] === "-d") {
+    await destroyData();
+  } else {
+    await importData();
+  }
+};
+
+runSeeder();

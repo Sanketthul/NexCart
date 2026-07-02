@@ -1,13 +1,18 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { FiShoppingCart, FiUser, FiSearch, FiMenu, FiX } from "react-icons/fi";
+
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
+
+import "./Navbar.css";
 
 const Navbar = () => {
   const { userInfo, logout } = useAuth();
   const { itemsCount } = useCart();
+
   const navigate = useNavigate();
+
   const [search, setSearch] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -19,73 +24,126 @@ const Navbar = () => {
 
   const handleLogout = () => {
     logout();
+    setMenuOpen(false);
     navigate("/");
   };
 
   return (
     <header className="navbar">
-      <div className="navbar-inner container">
-        <Link to="/" className="brand">
-          <span className="brand-mark">Shop</span>Kart
+      <div className="navbar-container">
+        {/* ================= Logo ================= */}
+
+        <Link to="/" className="navbar-logo" onClick={() => setMenuOpen(false)}>
+          NEX<span>CART</span>
         </Link>
 
-        <form className="search-form" onSubmit={handleSearch}>
-          <input
-            type="text"
-            placeholder="Search for products..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
-          <button type="submit" aria-label="Search">
-            <FiSearch />
-          </button>
-        </form>
+        {/* ============== Navigation ============== */}
 
-        <button
-          className="menu-toggle"
-          onClick={() => setMenuOpen((o) => !o)}
-          aria-label="Toggle menu"
-        >
-          {menuOpen ? <FiX /> : <FiMenu />}
-        </button>
+        <nav className={`navbar-links ${menuOpen ? "open" : ""}`}>
+          <NavLink
+            to="/"
+            end
+            onClick={() => setMenuOpen(false)}
+            className={({ isActive }) => (isActive ? "active-link" : "")}
+          >
+            Home
+          </NavLink>
 
-        <nav className={`nav-links ${menuOpen ? "open" : ""}`}>
-          <Link to="/cart" onClick={() => setMenuOpen(false)} className="cart-link">
-            <FiShoppingCart />
-            <span>Cart</span>
+          <NavLink
+            to="/our-story"
+            onClick={() => setMenuOpen(false)}
+            className={({ isActive }) => (isActive ? "active-link" : "")}
+          >
+            Our Story
+          </NavLink>
+
+          {userInfo?.role === "admin" && (
+            <NavLink
+              to="/admin"
+              onClick={() => setMenuOpen(false)}
+              className={({ isActive }) => (isActive ? "active-link" : "")}
+            >
+              Dashboard
+            </NavLink>
+          )}
+        </nav>
+
+        {/* ============== Right Side ============== */}
+
+        <div className="navbar-right">
+          {/* Search */}
+
+          <form className="search-form" onSubmit={handleSearch}>
+            <FiSearch className="search-icon" />
+
+            <input
+              type="text"
+              placeholder="Search products..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </form>
+
+          {/* Cart */}
+
+          <Link
+            to="/cart"
+            className="icon-button"
+            onClick={() => setMenuOpen(false)}
+          >
+            <FiShoppingCart size={22} />
+
             {itemsCount > 0 && <span className="cart-badge">{itemsCount}</span>}
           </Link>
+
+          {/* User */}
 
           {userInfo ? (
             <div className="user-menu">
               <button className="user-trigger">
-                <FiUser /> <span>{userInfo.name.split(" ")[0]}</span>
+                <FiUser size={20} />
+
+                <span>{userInfo.name.split(" ")[0]}</span>
               </button>
+
               <div className="user-dropdown">
                 <Link to="/profile" onClick={() => setMenuOpen(false)}>
                   My Profile
                 </Link>
+
                 <Link to="/orders" onClick={() => setMenuOpen(false)}>
                   My Orders
                 </Link>
+
                 {userInfo.role === "admin" && (
                   <Link to="/admin" onClick={() => setMenuOpen(false)}>
                     Admin Dashboard
                   </Link>
                 )}
+
                 <button onClick={handleLogout}>Logout</button>
               </div>
             </div>
           ) : (
             <Link
               to="/login"
+              className="icon-button login-btn"
               onClick={() => setMenuOpen(false)}
-              className="login-link"
             >
-              <FiUser /> <span>Login</span>
+              <FiUser size={20} />
+              <span>Login</span>
             </Link>
           )}
-        </nav>
+
+          {/* Mobile */}
+
+          <button
+            className="mobile-menu"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {menuOpen ? <FiX /> : <FiMenu />}
+          </button>
+        </div>
       </div>
     </header>
   );

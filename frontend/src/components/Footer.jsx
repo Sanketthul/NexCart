@@ -4,7 +4,16 @@ const Footer = () => {
       <div className="container footer-inner">
         <div>
           <h3 className="footer-brand">
-            <span className="brand-mark">Shop</span>Kart
+            NEX
+            <span
+              className="brand-mark"
+              style={{
+                color: "#5b5bd6",
+                fontWeight: "900",
+              }}
+            >
+              CART
+            </span>
           </h3>
           <p>Everything you need, delivered to your door.</p>
         </div>
@@ -22,7 +31,7 @@ const Footer = () => {
         </div>
       </div>
       <div className="footer-bottom">
-        © {new Date().getFullYear()} ShopKart. Built with the MERN stack.
+        © {new Date().getFullYear()} NEXCART. Built with the MERN stack.
       </div>
     </footer>
   );
